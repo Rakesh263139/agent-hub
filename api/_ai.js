@@ -8,6 +8,12 @@ const PROVIDERS = [
     model: "gemini-flash-latest"
   },
   {
+    name: "Gemini Lite",
+    key: "GEMINI_API_KEY",
+    url: "https://generativelanguage.googleapis.com/v1beta/openai",
+    model: "gemini-flash-lite-latest"
+  },
+  {
     name: "Groq",
     key: "GROQ_API_KEY",
     url: "https://api.groq.com/openai/v1",
