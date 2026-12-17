@@ -1,60 +1,93 @@
 "use strict";
 
-const crypto = require("crypto");
-const { generateAI } = require("./_ai");
+const { list, put } = require("@vercel/blob");
+const { generateAI } = require("./_ai.js");
 
-const OWNER = "Rakesh263139";
-const REPO = "agent-hub";
-const BRANCH = "main";
-const FILE_PATH = "agents.json";
-const GITHUB_API = "https://api.github.com";
+const BLOB_PATH = "agents/generated.json";
 
-function send(res, status, body) {
-  return res.status(status).json(body);
-}
+async function readGeneratedAgents() {
+  const result = await list({
+    prefix: BLOB_PATH
+  });
 
-function secureEqual(a, b) {
-  if (typeof a !== "string" || typeof b !== "string") {
-    return false;
+  const blob = result.blobs?.find(
+    item => item.pathname === BLOB_PATH
+  );
+
+  if (!blob) {
+    return [];
   }
 
-  const left = Buffer.from(a);
-  const right = Buffer.from(b);
+  const response = await fetch(blob.url, {
+    cache: "no-store"
+  });
 
-  return left.length === right.length &&
-    crypto.timingSafeEqual(left, right);
+  if (!response.ok) {
+    throw new Error("Could not read generated agents from Blob");
+  }
+
+  const data = await response.json();
+
+  if (!Array.isArray(data)) {
+    throw new Error("Generated agents data is invalid");
+  }
+
+  return data;
 }
 
-function slugify(value) {
-  return String(value)
-    .normalize("NFKD")
-    .toLowerCase()
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 55);
+async function loadBaseAgents(req) {
+  const host = req.headers.host;
+
+  if (!host) {
+    throw new Error("Missing request host");
+  }
+
+  const protocol = req.headers["x-forwarded-proto"] || "https";
+  const url = `${protocol}://${host}/agents-base.json`;
+
+  const response = await fetch(url, {
+    cache: "no-store"
+  });
+
+  if (!response.ok) {
+    throw new Error("Could not load agents-base.json");
+  }
+
+  const agents = await response.json();
+
+  if (!Array.isArray(agents)) {
+    throw new Error("Invalid agents-base.json format");
+  }
+
+  return agents;
 }
 
-function parseJSON(content) {
-  let value = String(content).trim();
+function extractJson(text) {
+  let cleaned = String(text || "").trim();
 
-  value = value
+  cleaned = cleaned
     .replace(/^```(?:json)?\s*/i, "")
-    .replace(/\s*```$/, "")
+    .replace(/\s*```$/i, "")
     .trim();
 
-  const start = value.indexOf("{");
-  const end = value.lastIndexOf("}");
+  const firstBrace = cleaned.indexOf("{");
+  const lastBrace = cleaned.lastIndexOf("}");
 
-  if (start < 0 || end <= start) {
-    throw new Error("AI did not return valid JSON.");
+  if (firstBrace === -1 || lastBrace === -1) {
+    throw new Error("AI did not return a JSON object");
   }
 
-  return JSON.parse(value.slice(start, end + 1));
+  return JSON.parse(
+    cleaned.slice(firstBrace, lastBrace + 1)
+  );
 }
 
 function validateAgent(agent) {
-  const required = [
+  if (!agent || typeof agent !== "object" || Array.isArray(agent)) {
+    throw new Error("Invalid agent object");
+  }
+
+  const requiredFields = [
     "name",
     "icon",
     "description",
@@ -62,43 +95,26 @@ function validateAgent(agent) {
     "howTo"
   ];
 
-  for (const field of required) {
+  for (const field of requiredFields) {
     if (
       typeof agent[field] !== "string" ||
       !agent[field].trim()
     ) {
-      throw new Error(`Invalid agent field: ${field}`);
+      throw new Error(`Invalid or missing field: ${field}`);
     }
   }
 
-  if (agent.name.length > 80) {
-    throw new Error("Agent name is too long.");
-  }
-
-  if (agent.icon.length > 20) {
-    throw new Error("Agent icon is too long.");
-  }
-
-  if (agent.description.length > 300) {
-    throw new Error("Agent description is too long.");
-  }
-
-  if (agent.systemPrompt.length > 12000) {
-    throw new Error("Agent system prompt is too long.");
-  }
-
-  if (agent.howTo.length > 10000) {
-    throw new Error("Agent guide is too long.");
+  if (agent.name.trim().length >= 40) {
+    throw new Error("Agent name must be shorter than 40 characters");
   }
 
   const steps = agent.howTo
-    .split(/\r?\n/)
-    .filter(line => /^\s*\d+[.)]\s+/.test(line));
+    .split("\n")
+    .map(line => line.trim())
+    .filter(line => /^\d+[.)]\s+/.test(line));
 
   if (steps.length < 5 || steps.length > 8) {
-    throw new Error(
-      "Agent howTo must contain 5 to 8 numbered steps."
-    );
+    throw new Error("howTo must contain 5 to 8 numbered steps");
   }
 
   return {
@@ -110,297 +126,199 @@ function validateAgent(agent) {
   };
 }
 
-async function githubRequest(path, options = {}) {
-  const token = process.env.GITHUB_TOKEN;
+function createSlug(name) {
+  return name
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 50) || "new-agent";
+}
 
-  if (!token) {
-    throw new Error("GITHUB_TOKEN is not configured.");
-  }
+async function generateNewAgent(existingNames) {
+  const systemPrompt = `
+You are an expert AI product designer.
 
-  const response = await fetch(
-    `${GITHUB_API}${path}`,
-    {
-      ...options,
-      headers: {
-        "Accept": "application/vnd.github+json",
-        "Authorization": `Bearer ${token}`,
-        "X-GitHub-Api-Version": "2022-11-28",
-        "Content-Type": "application/json",
-        ...options.headers
-      }
+Create exactly ONE genuinely useful, safe, free AI chat agent.
+
+Requirements:
+- It must solve a practical problem for ordinary users.
+- It must be meaningfully different from all existing agents.
+- Do not create agents for illegal, harmful, deceptive, or unsafe activities.
+- Do not create agents that require paid APIs, subscriptions, or external services.
+- It must work through normal text conversation.
+- Give it a short, clear name under 40 characters.
+- Write a useful, detailed systemPrompt that defines its role and behavior.
+- Write howTo as 5 to 8 numbered steps.
+- Return ONLY valid JSON. Do not use Markdown or code fences.
+
+Required JSON structure:
+{
+  "name": "Agent Name",
+  "icon": "🤖",
+  "description": "Short description",
+  "systemPrompt": "Detailed instructions for the agent",
+  "howTo": "1. First step\\n2. Second step\\n3. Third step\\n4. Fourth step\\n5. Fifth step"
+}
+
+Existing agent names (do not duplicate or create a close variation):
+${JSON.stringify(existingNames)}
+`;
+
+  let lastError;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const messages = [
+        {
+          role: "user",
+          content: attempt === 0
+            ? "Invent one new useful agent and return the required JSON only."
+            : "Your previous response was invalid. Try again. Return one valid JSON object only, following every requirement."
+        }
+      ];
+
+      const result = await generateAI(
+        [
+          {
+            role: "system",
+            content: systemPrompt
+          },
+          ...messages
+        ],
+        {
+          temperature: 0.8,
+          maxTokens: 2500,
+          timeout: 60000
+        }
+      );
+
+      const text = typeof result === "string"
+        ? result
+        : result?.content;
+
+      const parsed = extractJson(text);
+      return validateAgent(parsed);
+
+    } catch (error) {
+      lastError = error;
     }
-  );
-
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new Error(
-      `GitHub API error (${response.status}): ${
-        data.message || "Request failed"
-      }`
-    );
   }
 
-  return data;
-}
-
-async function readAgentsFile() {
-  const path =
-    `/repos/${OWNER}/${REPO}/contents/${FILE_PATH}` +
-    `?ref=${encodeURIComponent(BRANCH)}`;
-
-  const file = await githubRequest(path);
-
-  if (!file.content || !file.sha) {
-    throw new Error("Could not read agents.json from GitHub.");
-  }
-
-  const decoded = Buffer.from(
-    file.content.replace(/\n/g, ""),
-    "base64"
-  ).toString("utf8");
-
-  const agents = JSON.parse(decoded);
-
-  if (!Array.isArray(agents)) {
-    throw new Error("GitHub agents.json is not an array.");
-  }
-
-  return {
-    agents,
-    sha: file.sha
-  };
-}
-
-function buildPrompt(existingAgents, idea, automatic) {
-  const names = existingAgents.map(agent => agent.name);
-
-  const task = automatic
-    ? "Invent one genuinely useful, practical, original AI chat agent for everyday productivity, business, learning, writing, technology, research or work."
-    : `Create one useful AI chat agent based on this administrator idea:\n${idea}`;
-
-  return [
-    "You are the Agent Hub agent architect.",
-    task,
-    "",
-    "Existing agent names (never duplicate these):",
-    JSON.stringify(names),
-    "",
-    "Create exactly ONE new agent.",
-    "The agent must be useful, specific, practical and different from existing agents.",
-    "Do not create an image generation, PDF, or other tool agent.",
-    "The agent must be a chat-type assistant with a clear purpose.",
-    "",
-    "Return ONLY valid JSON. No markdown fences or explanations.",
-    "Use exactly this JSON structure:",
-    "{",
-    '  "name": "Agent name",',
-    '  "icon": "one emoji",',
-    '  "description": "Short description",',
-    '  "systemPrompt": "Detailed instructions for the agent",',
-    '  "howTo": "1. First step\\n2. Second step\\n3. Third step\\n4. Fourth step\\n5. Fifth step"',
-    "}",
-    "",
-    "Requirements:",
-    "- howTo must have 5 to 8 numbered, practical steps.",
-    "- The systemPrompt must clearly define the agent's role and behavior.",
-    "- The description must be short and understandable.",
-    "- Do not invent external integrations or claim capabilities the app does not have.",
-    "- Return plain JSON with all five fields."
-  ].join("\n");
-}
-
-async function generateNewAgent(existingAgents, idea, automatic) {
-  const prompt = buildPrompt(existingAgents, idea, automatic);
-
-  const result = await generateAI([
-    {
-      role: "system",
-      content: "You create high-quality AI agent definitions. Return strict JSON only."
-    },
-    {
-      role: "user",
-      content: prompt
-    }
-  ], {
-    temperature: 0.9,
-    maxTokens: 1800,
-    timeout: 60000
-  });
-
-  const parsed = parseJSON(result.content);
-  const agent = validateAgent(parsed);
-
-  const duplicate = existingAgents.some(
-    existing =>
-      existing.name.trim().toLowerCase() ===
-      agent.name.toLowerCase()
-  );
-
-  if (duplicate) {
-    throw new Error(
-      "The generated agent name already exists. Please try another idea."
-    );
-  }
-
-  return agent;
-}
-
-function createUniqueId(name, existingAgents) {
-  const base = slugify(name);
-
-  if (!base) {
-    throw new Error("Could not create an agent ID.");
-  }
-
-  const existingIds = new Set(
-    existingAgents.map(agent => agent.id)
-  );
-
-  let id = base;
-  let number = 2;
-
-  while (existingIds.has(id)) {
-    id = `${base}-${number++}`;
-  }
-
-  return id;
-}
-
-async function saveAgentsFile(agents, sha, newAgent) {
-  const content = Buffer.from(
-    JSON.stringify(agents, null, 2) + "\n",
-    "utf8"
-  ).toString("base64");
-
-  const path =
-    `/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
-
-  return githubRequest(path, {
-    method: "PUT",
-    body: JSON.stringify({
-      message: `Add AI agent: ${newAgent.name}`,
-      content,
-      sha,
-      branch: BRANCH
-    })
-  });
+  throw lastError || new Error("Could not generate a valid agent");
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader("Cache-Control", "no-store");
-
-  const automatic = req.method === "GET";
-
-  if (!automatic && req.method !== "POST") {
-    res.setHeader("Allow", "GET, POST");
-
-    return send(res, 405, {
-      error: "Method not allowed."
+  if (req.method !== "GET") {
+    res.setHeader("Allow", "GET");
+    return res.status(405).json({
+      error: "Method not allowed"
     });
   }
 
-  if (automatic) {
-    const secret = process.env.CRON_SECRET;
-    const authorization = req.headers.authorization || "";
+  const cronSecret = process.env.CRON_SECRET;
+  const authorization = req.headers.authorization || "";
+  const userAgent = req.headers["user-agent"] || "";
 
-    if (
-      !secret ||
-      !secureEqual(
-        authorization,
-        `Bearer ${secret}`
-      )
-    ) {
-      return send(res, 401, {
-        error: "Unauthorized cron request."
+  if (cronSecret) {
+    if (authorization !== `Bearer ${cronSecret}`) {
+      return res.status(401).json({
+        error: "Unauthorized"
       });
     }
-  } else {
-    const password = req.body?.password;
-    const expected = process.env.ADMIN_PASSWORD;
-
-    if (
-      !expected ||
-      !secureEqual(password, expected)
-    ) {
-      return send(res, 401, {
-        error: "Invalid administrator password."
-      });
-    }
-
-    if (
-      typeof req.body?.idea !== "string" ||
-      !req.body.idea.trim() ||
-      req.body.idea.length > 2000
-    ) {
-      return send(res, 400, {
-        error: "Please provide a valid agent idea."
-      });
-    }
+  } else if (!userAgent.toLowerCase().includes("vercel-cron")) {
+    return res.status(401).json({
+      error: "Unauthorized"
+    });
   }
 
   try {
-    if (
-      !process.env.GITHUB_TOKEN ||
-      !process.env.ADMIN_PASSWORD ||
-      !process.env.CRON_SECRET
-    ) {
-      throw new Error(
-        "Missing required GitHub or administrator environment variables."
-      );
+    const generatedAgents = await readGeneratedAgents();
+
+    const today = new Date().toISOString().slice(0, 10);
+
+    const alreadyCreatedToday = generatedAgents.some(agent => {
+      if (!agent.createdAt) {
+        return false;
+      }
+
+      const createdDate = new Date(agent.createdAt);
+
+      if (Number.isNaN(createdDate.getTime())) {
+        return false;
+      }
+
+      return createdDate.toISOString().slice(0, 10) === today;
+    });
+
+    if (alreadyCreatedToday) {
+      return res.status(200).json({
+        skipped: true,
+        reason: "An agent has already been created today"
+      });
     }
 
-    // Always read the latest repository version.
-    const repository = await readAgentsFile();
+    const baseAgents = await loadBaseAgents(req);
 
-    const idea = automatic
-      ? ""
-      : req.body.idea.trim();
+    const existingNames = [
+      ...baseAgents,
+      ...generatedAgents
+    ]
+      .map(agent => agent.name)
+      .filter(Boolean);
 
-    // Generate one new agent using the shared AI fallback router.
-    const generated = await generateNewAgent(
-      repository.agents,
-      idea,
-      automatic
+    const newAgentData = await generateNewAgent(existingNames);
+
+    const normalizedExistingNames = existingNames.map(name =>
+      name.trim().toLowerCase()
     );
 
+    if (
+      normalizedExistingNames.includes(
+        newAgentData.name.toLowerCase()
+      )
+    ) {
+      throw new Error("Generated agent name already exists");
+    }
+
+    const createdAt = new Date().toISOString();
+    const dateSlug = createdAt.slice(0, 10);
+
+    const baseSlug = createSlug(newAgentData.name);
+    const id = `${baseSlug}-${dateSlug}`;
+
     const newAgent = {
-      id: createUniqueId(
-        generated.name,
-        repository.agents
-      ),
-      ...generated,
-      createdAt: new Date().toISOString(),
-      type: "chat"
+      id,
+      ...newAgentData,
+      type: "chat",
+      createdAt
     };
 
     const updatedAgents = [
-      ...repository.agents,
+      ...generatedAgents,
       newAgent
     ];
 
-    // Commit updated agents.json to GitHub.
-    const commit = await saveAgentsFile(
-      updatedAgents,
-      repository.sha,
-      newAgent
+    await put(
+      BLOB_PATH,
+      JSON.stringify(updatedAgents, null, 2),
+      {
+        access: "public",
+        addRandomSuffix: false,
+        allowOverwrite: true,
+        contentType: "application/json"
+      }
     );
 
-    return send(res, 200, {
-      success: true,
-      message: "Agent successfully created and committed to GitHub.",
-      agent: newAgent,
-      commit: {
-        sha: commit.commit?.sha || null,
-        url: commit.commit?.html_url || null
-      }
-    });
+    return res.status(200).json(newAgent);
 
   } catch (error) {
-    console.error("Agent generation error:", error.message);
+    console.error("Generate agent error:", error);
 
-    return send(res, 500, {
-      error: error.message || "Agent generation failed."
+    return res.status(500).json({
+      error: "Could not generate agent",
+      message: error.message
     });
   }
 };
