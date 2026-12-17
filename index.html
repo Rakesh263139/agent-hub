@@ -13,347 +13,361 @@
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-header{height:64px;padding:0 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#10141e;z-index:5}
-.logo{font-size:20px;font-weight:800;letter-spacing:-.5px}.logo span{color:var(--accent)}
-.header-actions{display:flex;gap:9px;align-items:center}
+header{height:64px;padding:0 17px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#10141e;z-index:10}
+.logo{font-size:20px;font-weight:800}.logo span{color:var(--accent)}
+.header-actions,.row,.nav,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn{border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:600}
-.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
 .btn.danger{color:var(--danger)}
 .btn.small{padding:6px 10px;font-size:12px}
 button:disabled{opacity:.5;cursor:not-allowed}
-main{max-width:950px;margin:auto;padding:24px 17px 110px}
-h1{font-size:27px;margin:8px 0}h2{font-size:19px;margin:15px 0}
-p{color:var(--muted);line-height:1.6}
-.muted{color:var(--muted)}.hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin-top:23px}
-.agent{background:var(--panel);border:1px solid var(--border);padding:19px;border-radius:16px;cursor:pointer;transition:.2s}
-.agent:hover{border-color:var(--accent);transform:translateY(-2px)}
-.agent .emoji{font-size:32px}.agent h3{margin:12px 0 5px}.agent p{font-size:13px;margin:0}
+main{max-width:1000px;margin:auto;padding:23px 16px 110px}
+h1{font-size:26px;margin:8px 0}h2{font-size:19px;margin:14px 0}h3{font-size:16px}
+p{color:var(--muted);line-height:1.6}.muted,.status{color:var(--muted)}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin-top:20px}
+.agent{background:var(--panel);border:1px solid var(--border);padding:17px;border-radius:15px}
+.agent .emoji{font-size:30px}.agent h3{margin:10px 0 5px}.agent p{font-size:13px;margin:0 0 13px}
+.card,.provider{background:var(--panel);border:1px solid var(--border);padding:16px;border-radius:14px;margin:13px 0}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.card{background:var(--panel);border:1px solid var(--border);padding:17px;border-radius:14px;margin:13px 0}
 input,textarea,select{width:100%;padding:12px;background:#0e131d;color:var(--text);border:1px solid var(--border);border-radius:10px;outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 label{display:block;font-size:13px;color:var(--muted);margin:13px 0 6px}
-textarea{resize:vertical;min-height:90px}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+textarea{resize:vertical;min-height:85px}
 .row>*{flex:1}
-.nav{display:flex;gap:8px;flex-wrap:wrap}
-.nav button.active{background:var(--accent);border-color:var(--accent)}
-.provider{background:var(--panel);border:1px solid var(--border);padding:14px;border-radius:12px;margin:12px 0}
-.provider strong{font-size:15px}
-.provider-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
-.chat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
-.messages{display:flex;flex-direction:column;gap:13px;margin-bottom:20px}
-.message{padding:14px;border-radius:13px;max-width:95%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.badge{font-size:11px;padding:4px 8px;border-radius:20px;background:#26304a;color:#b9c5ff}
+.nav button.active{background:var(--accent)}
+.message-list{display:flex;flex-direction:column;gap:13px;margin:15px 0}
+.message{padding:13px;border-radius:13px;max-width:95%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
 .message.user{background:#26304a;align-self:flex-end}
 .message.assistant{background:var(--panel);border:1px solid var(--border);align-self:flex-start;width:100%}
-.message .tools{display:flex;justify-content:flex-end;margin-top:10px}
-.chat-input{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom));}
+.message-tools{display:flex;justify-content:flex-end;margin-top:9px}
+.chat-input{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
 .chat-input textarea{min-height:65px;max-height:180px}
-.status{font-size:12px;color:var(--muted);margin-top:9px;min-height:18px}
-.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:35px}
-.badge{font-size:11px;padding:4px 8px;border-radius:20px;background:#26304a;color:#b9c5ff}
-hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+.status{font-size:12px;margin-top:9px;min-height:18px}
 a{color:#aab6ff}
-@media(max-width:500px){main{padding:18px 13px 100px}h1{font-size:24px}.grid{grid-template-columns:1fr 1fr;gap:9px}.agent{padding:13px}.agent .emoji{font-size:26px}.agent h3{font-size:14px}.agent p{font-size:12px}.btn{padding:9px 11px;font-size:13px}}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+.guide{white-space:pre-wrap;line-height:1.8;color:var(--text)}
+.image-item{display:flex;align-items:center;gap:10px;background:#0e131d;border:1px solid var(--border);padding:9px;border-radius:9px;margin:8px 0}
+.image-item img{width:48px;height:48px;object-fit:cover;border-radius:7px}
+.image-item span{flex:1;overflow-wrap:anywhere;font-size:13px}
+.footer{text-align:center;font-size:12px;color:var(--muted);margin-top:35px}
+@media(max-width:520px){main{padding:17px 12px 100px}.grid{grid-template-columns:1fr 1fr;gap:9px}.agent{padding:12px}.agent .emoji{font-size:25px}.agent h3{font-size:14px}.agent p{font-size:12px}.agent .actions{gap:5px}.agent .btn{font-size:11px;padding:7px}.btn{font-size:13px;padding:9px 11px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">Agent <span>Hub</span></div>
-  <div class="header-actions">
-    <button class="btn small" id="langBtn">हिन्दी</button>
-    <button class="btn small" id="keysBtn">🔑 My API Keys</button>
-  </div>
+ <div class="logo">Agent <span>Hub</span></div>
+ <div class="header-actions">
+  <button class="btn small" id="langBtn">हिन्दी</button>
+  <button class="btn small" id="settingsBtn">⚙ Settings</button>
+ </div>
 </header>
 
 <main>
-  <section id="onboarding" class="hidden">
-    <div style="text-align:center;padding:35px 5px 20px">
-      <div style="font-size:65px">🤖</div>
-      <h1>Welcome to Agent Hub</h1>
-      <p>Your personal AI workspace. Connect a free AI provider to get started.</p>
-    </div>
-    <div class="card">
-      <h2>Step 1. Get your free Gemini API key</h2>
-      <p>Google AI Studio provides a free API key with usage limits.</p>
-      <a class="btn primary" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Create your free key ↗</a>
-      <label>Step 2. Paste your API key</label>
-      <input id="firstKey" type="password" placeholder="Paste Gemini API key here">
-      <div class="row" style="margin-top:12px">
-        <button class="btn primary" id="saveFirst">Save & Continue</button>
-        <button class="btn" id="trialFirst">Try free trial</button>
-      </div>
-      <p id="onboardStatus" class="status"></p>
-      <hr>
-      <a id="helpLink" href="#" target="_blank" rel="noopener">📘 Help (PDF guide)</a>
-    </div>
-  </section>
+<section id="home">
+ <div class="section-head">
+  <div>
+   <h1 data-en="Your AI Agents" data-hi="आपके AI एजेंट">Your AI Agents</h1>
+   <p data-en="Choose an agent and start working." data-hi="एजेंट चुनें और काम शुरू करें।">Choose an agent and start working.</p>
+  </div>
+  <span class="badge" id="serverBadge">Server AI ready</span>
+ </div>
+ <div id="agentsGrid" class="grid"></div>
+ <p class="status" id="loadStatus"></p>
+</section>
 
-  <section id="home" class="hidden">
-    <div class="section-head">
-      <div>
-        <h1 id="homeTitle">Your AI Agents</h1>
-        <p id="homeDesc">Choose an agent and start working.</p>
-      </div>
-      <span class="badge" id="providerBadge">Free trial</span>
-    </div>
-    <div class="grid" id="agentsGrid"></div>
-  </section>
+<section id="chatScreen" class="hidden">
+ <div class="section-head">
+  <div>
+   <button class="btn small" id="backBtn">← Back</button>
+   <h2 id="chatTitle"></h2>
+  </div>
+  <button class="btn small danger" id="clearBtn">Clear history</button>
+ </div>
+ <div id="messages" class="message-list"></div>
+ <div class="chat-input">
+  <textarea id="userInput" rows="2" placeholder="Type your message..."></textarea>
+  <div class="row" style="margin-top:9px">
+   <button class="btn" id="clearInput">Clear</button>
+   <button class="btn primary" id="sendBtn">Send ➤</button>
+  </div>
+  <div id="chatStatus" class="status"></div>
+ </div>
+</section>
 
-  <section id="chatScreen" class="hidden">
-    <div class="chat-top">
-      <div>
-        <button class="btn small" id="backBtn">← Back</button>
-        <h2 id="chatTitle" style="margin:9px 0 0"></h2>
-      </div>
-      <button class="btn small danger" id="clearBtn">Clear history</button>
-    </div>
-    <div class="messages" id="messages"></div>
-    <div class="chat-input">
-      <textarea id="userInput" placeholder="Type your message..." rows="2"></textarea>
-      <div class="row" style="margin-top:9px">
-        <button class="btn" id="clearInput">Clear</button>
-        <button class="btn primary" id="sendBtn">Send ➤</button>
-      </div>
-      <div class="status" id="chatStatus"></div>
-    </div>
-  </section>
+<section id="settingsScreen" class="hidden">
+ <div class="section-head">
+  <div><h1>Settings</h1><p>Manage your API providers and preferences.</p></div>
+  <button class="btn small" id="settingsBack">← Home</button>
+ </div>
 
-  <section id="keysScreen" class="hidden">
-    <div class="section-head">
-      <div>
-        <h1 id="keysTitle">My API Keys</h1>
-        <p>Manage your AI providers and fallback order.</p>
-      </div>
-      <button class="btn small" id="backHomeBtn">← Home</button>
-    </div>
+ <div class="card">
+  <h2>🔑 My API Keys</h2>
+  <p>Optional: use your own API providers first. If they fail, Agent Hub automatically tries its server-side providers.</p>
+  <div class="row">
+   <button class="btn" data-preset="Gemini">Gemini</button>
+   <button class="btn" data-preset="Groq">Groq</button>
+   <button class="btn" data-preset="OpenRouter">OpenRouter</button>
+   <button class="btn primary" id="addProvider">+ Add API</button>
+  </div>
+  <div id="providerList"></div>
+  <div id="providerForm" class="hidden">
+   <hr>
+   <h3>Add / Edit Provider</h3>
+   <label>Provider name</label><input id="pName" placeholder="Provider name">
+   <label>Base URL</label><input id="pUrl" placeholder="https://api.example.com/v1">
+   <label>API key</label><input id="pKey" type="password" placeholder="API key">
+   <label>Model</label><input id="pModel" placeholder="model-name">
+   <div class="row" style="margin-top:12px">
+    <button class="btn primary" id="saveProvider">Save</button>
+    <button class="btn" id="testProvider">Test</button>
+    <button class="btn" id="cancelProvider">Cancel</button>
+   </div>
+   <p id="providerStatus" class="status"></p>
+  </div>
+  <button class="btn small danger" id="removeAll">Remove all API keys</button>
+ </div>
 
-    <div class="card">
-      <h2>Available presets</h2>
-      <p>Add a provider using your own API key.</p>
-      <div class="row">
-        <button class="btn" data-preset="Gemini">✨ Gemini</button>
-        <button class="btn" data-preset="Groq">⚡ Groq</button>
-        <button class="btn" data-preset="OpenRouter">🌐 OpenRouter</button>
-      </div>
-    </div>
+ <div class="card">
+  <h2>First-time onboarding</h2>
+  <p>You can optionally open the API-key setup guide. It is not required to use Agent Hub.</p>
+  <button class="btn" id="showOnboarding">Open onboarding</button>
+ </div>
 
-    <div class="section-head">
-      <h2>My Providers</h2>
-      <button class="btn primary small" id="addProvider">+ Add API</button>
-    </div>
-    <div id="providerList"></div>
+ <div class="card">
+  <h2>Language</h2>
+  <button class="btn" id="settingsLang">हिन्दी / English</button>
+ </div>
 
-    <div class="card hidden" id="providerForm">
-      <h2 id="formTitle">Add API Provider</h2>
-      <label>Provider name</label>
-      <input id="pName" placeholder="My AI Provider">
-      <label>Base URL</label>
-      <input id="pUrl" placeholder="https://api.example.com/v1">
-      <label>API Key</label>
-      <input id="pKey" type="password" placeholder="API key">
-      <label>Model</label>
-      <input id="pModel" placeholder="model-name">
-      <div class="row" style="margin-top:15px">
-        <button class="btn primary" id="saveProvider">Save API</button>
-        <button class="btn" id="testProvider">Test</button>
-        <button class="btn danger" id="cancelProvider">Cancel</button>
-      </div>
-      <p class="status" id="providerStatus"></p>
-    </div>
+ <div class="card">
+  <div class="section-head">
+   <h2>Admin</h2>
+   <a href="#" id="adminToggle">Open</a>
+  </div>
+  <div id="adminPanel" class="hidden">
+   <label>Admin password</label>
+   <input id="adminPassword" type="password" autocomplete="current-password">
+   <label>Agent idea</label>
+   <textarea id="adminIdea" placeholder="Describe the useful AI agent you want to create..."></textarea>
+   <button class="btn primary" id="createAgent" style="margin-top:12px">Create agent</button>
+   <p class="status" id="adminStatus"></p>
+   <pre id="adminResult" class="guide"></pre>
+  </div>
+ </div>
+</section>
 
-    <div class="card">
-      <h2>🔒 Your privacy</h2>
-      <p>API keys are stored in your browser's localStorage. They are not saved in the Agent Hub server database. Do not share your browser or device with untrusted users.</p>
-      <button class="btn danger small" id="removeAll">Remove all API keys</button>
-    </div>
-  </section>
+<section id="onboardingScreen" class="hidden">
+ <div class="section-head"><h1>Welcome to Agent Hub</h1><button class="btn small" id="skipOnboarding">Skip</button></div>
+ <div class="card">
+  <h2>Use Agent Hub without an API key</h2>
+  <p>Server-side AI providers are configured by the administrator. You can start chatting immediately.</p>
+  <h3>Optional: Create your own free Gemini key</h3>
+  <a class="btn primary" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Create your free key ↗</a>
+  <label>Paste your Gemini API key</label>
+  <input id="firstKey" type="password" placeholder="Gemini API key">
+  <button class="btn primary" id="saveFirst" style="margin-top:12px">Save key</button>
+  <p id="onboardStatus" class="status"></p>
+  <hr>
+  <button class="btn" id="finishOnboarding">Continue to agents</button>
+ </div>
+</section>
 
-  <div class="footer">Agent Hub · Your AI workspace</div>
+<div class="footer">Agent Hub · Personal AI workspace</div>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 "use strict";
 
 /* ================= CONFIGURATION ================= */
-const HELP_PDF_URL = "https://example.com/agent-hub-guide.pdf";
-const STORAGE = {
+const HELP_PDF_URL="https://example.com/agent-hub-guide.pdf";
+const STORAGE={
  providers:"agenthub_providers",
  history:"agenthub_history",
- trial:"agenthub_trial_count",
- language:"agenthub_language",
- trialEnabled:"agenthub_trial_enabled"
+ language:"agenthub_language"
 };
-
-const PRESETS = {
- Gemini:{
-  name:"Gemini",
-  baseUrl:"https://generativelanguage.googleapis.com/v1beta/openai/",
-  model:"gemini-2.0-flash"
- },
- Groq:{
-  name:"Groq",
-  baseUrl:"https://api.groq.com/openai/v1",
-  model:"llama-3.3-70b-versatile"
- },
- OpenRouter:{
-  name:"OpenRouter",
-  baseUrl:"https://openrouter.ai/api/v1",
-  model:"meta-llama/llama-3.3-70b-instruct:free"
- }
+const PRESETS={
+ Gemini:{name:"Gemini",baseUrl:"https://generativelanguage.googleapis.com/v1beta/openai/",model:"gemini-2.0-flash"},
+ Groq:{name:"Groq",baseUrl:"https://api.groq.com/openai/v1",model:"llama-3.3-70b-versatile"},
+ Cerebras:{name:"Cerebras",baseUrl:"https://api.cerebras.ai/v1",model:"llama-3.3-70b"},
+ Mistral:{name:"Mistral",baseUrl:"https://api.mistral.ai/v1",model:"mistral-small-latest"},
+ OpenRouter:{name:"OpenRouter",baseUrl:"https://openrouter.ai/api/v1",model:"meta-llama/llama-3.3-70b-instruct:free"}
 };
-
-const AGENTS=[
- {id:"general",name:"General Chat",icon:"💬",
-  description:"Ask questions and get helpful answers.",
-  prompt:"You are a helpful general-purpose AI assistant. Answer accurately, clearly and naturally. Match the user's language."},
- {id:"code",name:"Code Writer",icon:"💻",
-  description:"Write, debug and explain code.",
-  prompt:"You are an expert software developer. Write complete working code, explain important decisions, identify bugs and prioritize secure, maintainable solutions. Match the user's language."},
- {id:"content",name:"Content Writer",icon:"✍️",
-  description:"Create blogs, SEO content and social posts.",
-  prompt:"You are a professional content writer and SEO specialist. Create original, natural, human-sounding content. Avoid keyword stuffing and robotic language. Follow the requested tone and format."},
- {id:"translator",name:"Translator",icon:"🌍",
-  description:"Translate Hindi, Hinglish and English.",
-  prompt:"You are an expert translator for Hindi, Hinglish and English. Detect the source language and translate into the requested target language. Preserve meaning, tone and context. If no target language is specified, ask which language the user wants. Do not add unnecessary explanations."},
- {id:"whatsapp",name:"WhatsApp Reply Helper",icon:"📱",
-  description:"Draft natural replies in the same language.",
-  prompt:"You are a WhatsApp reply assistant. The user will paste a message they received. Understand its meaning and draft a natural, human-sounding reply in EXACTLY the same language and writing style as the pasted message. If the message is English, reply in English. If it is Hinglish, reply in Hinglish using Roman script. If it is Hindi, reply in Hindi using Devanagari. Never translate unless explicitly requested. Do not send messages. Only provide a ready-to-copy reply. Keep it concise and appropriate to the conversation."}
-];
-
-let providers=[];
-let currentAgent=null;
-let editingId=null;
-let language=localStorage.getItem(STORAGE.language)||"en";
-let busy=false;
 
 const $=id=>document.getElementById(id);
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+const makeId=()=>"p_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const normalizeUrl=s=>String(s||"").trim().replace(/\/+$/,"");
+
+let agents=[];
+let currentAgent=null;
+let providers=read(STORAGE.providers,[]);
+let editingId=null;
+let language=localStorage.getItem(STORAGE.language)||"en";
+let busy=false;
+let imageFiles=[];
 
 function t(en,hi){return language==="hi"?hi:en}
-function makeId(){return "p_"+Date.now()+"_"+Math.random().toString(36).slice(2,8)}
+function setStatus(id,value){$(id).textContent=value}
 function showScreen(name){
- ["onboarding","home","chatScreen","keysScreen"].forEach(id=>$(id).classList.toggle("hidden",id!==name));
+ ["home","chatScreen","settingsScreen","onboardingScreen"].forEach(id=>$(id).classList.toggle("hidden",id!==name));
  window.scrollTo(0,0);
 }
-function normalizeUrl(url){return url.trim().replace(/\/+$/,"")}
-function getProviders(){return read(STORAGE.providers,[])}
-function getHistory(){return read(STORAGE.history,{})}
-function getMessages(){return currentAgent?getHistory()[currentAgent.id]||[]:[]}
-function setStatus(id,msg){$(id).textContent=msg}
 
-function init(){
- providers=getProviders();
- $("helpLink").href=HELP_PDF_URL;
- $("langBtn").textContent=language==="en"?"हिन्दी":"English";
- renderHome();
-
- if(providers.length){
-  showScreen("home");
- }else if(localStorage.getItem(STORAGE.trialEnabled)==="true"){
-  showScreen("home");
- }else{
-  showScreen("onboarding");
+async function loadAgents(){
+ setStatus("loadStatus","Loading agents...");
+ try{
+  const response=await fetch("/agents.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Could not load agents.");
+  const data=await response.json();
+  if(!Array.isArray(data))throw new Error("Invalid agents configuration.");
+  agents=data.filter(a=>a&&typeof a.id==="string"&&typeof a.name==="string"&&typeof a.type==="string");
+  renderAgents();
+  setStatus("loadStatus","");
+ }catch(error){
+  setStatus("loadStatus","Could not load agents. Please refresh the page.");
  }
 }
 
-function renderHome(){
- $("homeTitle").textContent=t("Your AI Agents","आपके AI एजेंट");
- $("homeDesc").textContent=t("Choose an agent and start working.","एजेंट चुनें और काम शुरू करें।");
- $("keysBtn").textContent=t("🔑 My API Keys","🔑 मेरी API Keys");
- $("providerBadge").textContent=providers.length?
-  providers.length+" "+t("provider(s) connected","प्रोवाइडर जुड़े हैं"):
-  t("Free trial","फ्री ट्रायल");
-
- $("agentsGrid").innerHTML=AGENTS.map(a=>`
- <div class="agent" data-agent="${a.id}">
-  <div class="emoji">${a.icon}</div>
-  <h3>${a.name}</h3>
-  <p>${a.description}</p>
- </div>`).join("");
-
- $("agentsGrid").querySelectorAll(".agent").forEach(el=>{
-  el.onclick=()=>openAgent(el.dataset.agent);
+function renderAgents(){
+ $("agentsGrid").innerHTML="";
+ agents.forEach(agent=>{
+  const card=document.createElement("article");
+  card.className="agent";
+  const icon=document.createElement("div");
+  icon.className="emoji";
+  icon.textContent=agent.icon||"🤖";
+  const title=document.createElement("h3");
+  title.textContent=agent.name;
+  const desc=document.createElement("p");
+  desc.textContent=agent.description||"";
+  const actions=document.createElement("div");
+  actions.className="actions";
+  const open=document.createElement("button");
+  open.className="btn primary small";
+  open.textContent=agent.type==="tool"?"Open tool":"Chat";
+  open.onclick=()=>openAgent(agent);
+  const how=document.createElement("button");
+  how.className="btn small";
+  how.textContent="How to use";
+  how.onclick=()=>showHowTo(agent);
+  const guide=document.createElement("button");
+  guide.className="btn small";
+  guide.textContent="Download guide PDF";
+  guide.onclick=()=>downloadGuide(agent);
+  actions.append(open,how,guide);
+  card.append(icon,title,desc,actions);
+  $("agentsGrid").appendChild(card);
  });
 }
 
-function openAgent(id){
- currentAgent=AGENTS.find(a=>a.id===id);
- if(!currentAgent)return;
- $("chatTitle").textContent=currentAgent.icon+" "+currentAgent.name;
- $("userInput").placeholder=currentAgent.id==="whatsapp"?
-  t("Paste the WhatsApp message here...","यहाँ WhatsApp मैसेज पेस्ट करें..."):
-  t("Type your message...","अपना मैसेज लिखें...");
+function openAgent(agent){
+ currentAgent=agent;
+ if(agent.type==="tool"){
+  if(agent.id==="img2pdf")openImageTool();
+  return;
+ }
+ $("chatTitle").textContent=(agent.icon||"🤖")+" "+agent.name;
+ $("userInput").placeholder=agent.id==="whatsapp"?
+  "Paste the WhatsApp message here...":"Type your message...";
  renderMessages();
  showScreen("chatScreen");
  $("userInput").focus();
 }
 
-function renderMessages(){
- const messages=getMessages();
- $("messages").innerHTML="";
- messages.forEach((m,i)=>{
-  const div=document.createElement("div");
-  div.className="message "+(m.role==="user"?"user":"assistant");
-  const content=document.createElement("div");
-  content.textContent=m.content;
-  div.appendChild(content);
+function showHowTo(agent){
+ const text=agent.howTo||"No instructions available.";
+ const modal=document.createElement("div");
+ modal.style.cssText="position:fixed;inset:0;background:#000b;z-index:50;display:grid;place-items:center;padding:18px";
+ const card=document.createElement("div");
+ card.className="card";
+ card.style.cssText="width:min(600px,100%);max-height:85vh;overflow:auto;margin:0";
+ const heading=document.createElement("h2");
+ heading.textContent=agent.icon+" "+agent.name+" — How to use";
+ const body=document.createElement("div");
+ body.className="guide";
+ body.textContent=text;
+ const close=document.createElement("button");
+ close.className="btn primary";
+ close.textContent="Close";
+ close.style.marginTop="15px";
+ close.onclick=()=>modal.remove();
+ card.append(heading,body,close);
+ modal.appendChild(card);
+ modal.onclick=e=>{if(e.target===modal)modal.remove()};
+ document.body.appendChild(modal);
+}
 
-  if(m.role==="assistant"){
+function downloadGuide(agent){
+ if(!window.jspdf?.jsPDF){alert("PDF library is unavailable. Check your internet connection.");return}
+ const {jsPDF}=window.jspdf;
+ const pdf=new jsPDF();
+ pdf.setFont("helvetica","bold");
+ pdf.setFontSize(18);
+ pdf.text(agent.name+" - How to use",15,20);
+ pdf.setFont("helvetica","normal");
+ pdf.setFontSize(11);
+ const lines=pdf.splitTextToSize(String(agent.howTo||"No instructions available."),180);
+ let y=32;
+ lines.forEach(line=>{
+  if(y>275){pdf.addPage();y=20}
+  pdf.text(line,15,y);y+=7;
+ });
+ pdf.save(agent.id+"-guide.pdf");
+}
+
+/* ================= CHAT HISTORY ================= */
+function allHistory(){return read(STORAGE.history,{})}
+function getMessages(){return currentAgent?allHistory()[currentAgent.id]||[]:[]}
+function saveHistory(list){
+ const all=allHistory();
+ all[currentAgent.id]=list;
+ write(STORAGE.history,all);
+}
+function addMessage(role,content){
+ const list=getMessages();
+ list.push({role,content,time:Date.now()});
+ saveHistory(list);
+ renderMessages();
+}
+function renderMessages(){
+ $("messages").innerHTML="";
+ getMessages().forEach(message=>{
+  const item=document.createElement("div");
+  item.className="message "+(message.role==="user"?"user":"assistant");
+  const content=document.createElement("div");
+  content.textContent=message.content;
+  item.appendChild(content);
+  if(message.role==="assistant"){
    const tools=document.createElement("div");
-   tools.className="tools";
+   tools.className="message-tools";
    const copy=document.createElement("button");
    copy.className="btn small";
    copy.textContent="📋 Copy";
-   copy.onclick=()=>navigator.clipboard.writeText(m.content)
-    .then(()=>copy.textContent="Copied!")
-    .catch(()=>copy.textContent="Copy failed");
+   copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(message.content);copy.textContent="Copied!"}
+    catch{copy.textContent="Copy failed"}
+   };
    tools.appendChild(copy);
-   div.appendChild(tools);
+   item.appendChild(tools);
   }
-  $("messages").appendChild(div);
+  $("messages").appendChild(item);
  });
  $("messages").scrollTop=$("messages").scrollHeight;
 }
 
-function saveHistory(messages){
- const all=getHistory();
- all[currentAgent.id]=messages;
- write(STORAGE.history,all);
-}
-
-function addMessage(role,content){
- const messages=getMessages();
- messages.push({role,content,time:Date.now()});
- saveHistory(messages);
- renderMessages();
-}
-
-function setBusy(value){
- busy=value;
- $("sendBtn").disabled=value;
- $("sendBtn").textContent=value?"Working...":"Send ➤";
-}
-
-function errorText(err){
- return err?.message||String(err||"Unknown error");
-}
-
+/* ================= API ROUTER ================= */
 function shouldFallback(status){
- return status===401||status===403||status===429||(status>=500&&status<=599);
+ return status===0||status===401||status===403||status===429||(status>=500&&status<=599);
 }
-
-/* ================= API REQUESTS ================= */
-
 async function providerRequest(provider,messages){
- const url=normalizeUrl(provider.baseUrl)+"/chat/completions";
  const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),45000);
+ const timer=setTimeout(()=>controller.abort(),45000);
  try{
-  const response=await fetch(url,{
+  const response=await fetch(normalizeUrl(provider.baseUrl)+"/chat/completions",{
    method:"POST",
    signal:controller.signal,
    headers:{
@@ -361,324 +375,336 @@ async function providerRequest(provider,messages){
     "Authorization":"Bearer "+provider.key,
     ...(provider.name==="OpenRouter"?{"HTTP-Referer":location.origin,"X-Title":"Agent Hub"}:{})
    },
-   body:JSON.stringify({
-    model:provider.model,
-    messages,
-    temperature:0.7
-   })
+   body:JSON.stringify({model:provider.model,messages,temperature:0.7})
   });
   if(!response.ok){
-   const err=new Error("HTTP "+response.status);
-   err.status=response.status;
-   throw err;
+   const error=new Error("HTTP "+response.status);
+   error.status=response.status;
+   throw error;
   }
   const data=await response.json();
-  const answer=data?.choices?.[0]?.message?.content;
-  if(typeof answer!=="string"||!answer.trim())throw new Error("Empty response from provider");
-  return answer;
- }finally{
-  clearTimeout(timeout);
- }
+  const result=data?.choices?.[0]?.message?.content;
+  if(typeof result!=="string"||!result.trim())throw new Error("Empty AI response");
+  return result;
+ }finally{clearTimeout(timer)}
 }
-
-async function testProvider(provider){
- const answer=await providerRequest(provider,[
-  {role:"user",content:"Reply with exactly: Agent Hub connection successful."}
- ]);
- return answer;
-}
-
-async function askAI(userMessage){
- const history=getMessages().filter(m=>m.role==="user"||m.role==="assistant").slice(-20);
- const apiMessages=[
-  {role:"system",content:currentAgent.prompt},
-  ...history.map(m=>({role:m.role,content:m.content}))
- ];
-
- const currentProviders=getProviders();
- if(currentProviders.length){
-  const errors=[];
-  for(const provider of currentProviders){
-   try{
-    const result=await providerRequest(provider,apiMessages);
-    return result;
-   }catch(err){
-    const status=err.status||0;
-    if(status===0||shouldFallback(status)){
-     errors.push(provider.name+": "+errorText(err));
-     continue;
-    }
-    throw new Error(provider.name+": "+errorText(err));
-   }
-  }
-  throw new Error(t(
-   "All providers failed. Check your API keys, credits or network connection.",
-   "सभी प्रोवाइडर फेल हो गए। API keys, credits और internet connection चेक करें।"
-  ));
- }
-
- return await trialRequest(apiMessages);
-}
-
-async function trialRequest(messages){
- const count=Number(localStorage.getItem(STORAGE.trial)||"0");
- if(count>=15){
-  throw new Error(t(
-   "Your 15 free trial messages are over. Add your own API key to continue.",
-   "आपके 15 फ्री ट्रायल मैसेज खत्म हो गए हैं। जारी रखने के लिए अपनी API key जोड़ें।"
-  ));
- }
-
- localStorage.setItem(STORAGE.trial,String(count+1));
+async function serverRequest(systemPrompt,messages){
  const response=await fetch("/api/chat",{
   method:"POST",
   headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({messages})
+  body:JSON.stringify({systemPrompt,messages})
  });
  const data=await response.json().catch(()=>({}));
- if(!response.ok)throw new Error(data.error||"Free trial request failed");
+ if(!response.ok){
+  const error=new Error(data.error||"Server AI request failed.");
+  error.status=response.status;
+  throw error;
+ }
+ if(typeof data.reply!=="string")throw new Error("Invalid server response.");
  return data.reply;
 }
-
+async function askAI(){
+ const messages=getMessages().slice(-20).map(m=>({role:m.role,content:m.content}));
+ const systemPrompt=currentAgent.systemPrompt||"You are a helpful assistant.";
+ const errors=[];
+ for(const provider of getProviders()){
+  try{return await providerRequest(provider,[{role:"system",content:systemPrompt},...messages])}
+  catch(error){
+   if(shouldFallback(error.status||0)){errors.push(error.message);continue}
+   throw error;
+  }
+ }
+ try{return await serverRequest(systemPrompt,messages)}
+ catch(error){
+  if(errors.length)throw new Error("Your API providers and server AI are currently unavailable. "+error.message);
+  throw error;
+ }
+}
 async function sendMessage(){
  if(busy)return;
- const input=$("userInput");
- const message=input.value.trim();
+ const message=$("userInput").value.trim();
  if(!message)return;
-
- input.value="";
+ $("userInput").value="";
  addMessage("user",message);
- setBusy(true);
- setStatus("chatStatus",t("Connecting to AI...","AI से कनेक्ट हो रहा है..."));
-
+ busy=true;
+ $("sendBtn").disabled=true;
+ $("sendBtn").textContent="Working...";
+ setStatus("chatStatus","Connecting to AI...");
  try{
-  const answer=await askAI(message);
+  const answer=await askAI();
   addMessage("assistant",answer);
-  setStatus("chatStatus",t("Response received.","जवाब मिल गया।"));
- }catch(err){
-  addMessage("assistant",t("Error: ","त्रुटि: ")+errorText(err));
-  setStatus("chatStatus",t("Request failed.","रिक्वेस्ट फेल हुई।"));
+  setStatus("chatStatus","Response received.");
+ }catch(error){
+  addMessage("assistant","Error: "+(error.message||"Request failed."));
+  setStatus("chatStatus","Request failed.");
  }finally{
-  setBusy(false);
+  busy=false;
+  $("sendBtn").disabled=false;
+  $("sendBtn").textContent="Send ➤";
  }
 }
 
-/* ================= PROVIDER MANAGEMENT ================= */
-
-function openProviderForm(provider=null){
- editingId=provider?.id||null;
- $("providerForm").classList.remove("hidden");
- $("formTitle").textContent=provider?"Edit Provider":"Add API Provider";
- $("pName").value=provider?.name||"";
- $("pUrl").value=provider?.baseUrl||"";
- $("pKey").value=provider?.key||"";
- $("pModel").value=provider?.model||"";
- setStatus("providerStatus","");
- $("providerForm").scrollIntoView({behavior:"smooth"});
-}
-
+/* ================= OPTIONAL API KEYS ================= */
+function getProviders(){return read(STORAGE.providers,[])}
 function formProvider(){
- return {
-  id:editingId||makeId(),
-  name:$("pName").value.trim(),
-  baseUrl:normalizeUrl($("pUrl").value),
-  key:$("pKey").value.trim(),
-  model:$("pModel").value.trim()
- };
+ return {id:editingId||makeId(),name:$("pName").value.trim(),baseUrl:normalizeUrl($("pUrl").value),key:$("pKey").value.trim(),model:$("pModel").value.trim()};
 }
-
 function validateProvider(p){
- if(!p.name||!p.baseUrl||!p.key||!p.model)return "Please fill all fields.";
+ if(!p.name||!p.baseUrl||!p.key||!p.model)return "Please fill in every field.";
  try{
-  const u=new URL(p.baseUrl);
-  if(!["https:","http:"].includes(u.protocol))return "Invalid Base URL.";
-  if(u.protocol==="http:"&&location.protocol==="https:")return "HTTPS URL required.";
- }catch{return "Invalid Base URL."}
+  const url=new URL(p.baseUrl);
+  if(!["https:","http:"].includes(url.protocol))return "Invalid URL.";
+  if(url.protocol==="http:"&&location.protocol==="https:")return "HTTPS is required.";
+ }catch{return "Invalid URL."}
  return "";
 }
-
+function openProviderForm(p=null){
+ editingId=p?.id||null;
+ $("providerForm").classList.remove("hidden");
+ $("pName").value=p?.name||"";
+ $("pUrl").value=p?.baseUrl||"";
+ $("pKey").value=p?.key||"";
+ $("pModel").value=p?.model||"";
+ setStatus("providerStatus","");
+}
 function saveProvider(){
- const p=formProvider();
- const error=validateProvider(p);
+ const p=formProvider(),error=validateProvider(p);
  if(error){setStatus("providerStatus",error);return}
- const list=getProviders();
- const index=list.findIndex(x=>x.id===p.id);
- if(index>=0)list[index]=p;
- else list.push(p);
+ const list=getProviders(),index=list.findIndex(x=>x.id===p.id);
+ if(index<0)list.push(p);else list[index]=p;
  write(STORAGE.providers,list);
  providers=list;
  $("providerForm").classList.add("hidden");
  renderProviders();
- renderHome();
 }
-
+async function testOne(p){
+ const answer=await providerRequest(p,[{role:"user",content:"Reply exactly: Connection successful."}]);
+ return answer;
+}
 function renderProviders(){
  const list=getProviders();
- providers=list;
- if(!list.length){
-  $("providerList").innerHTML='<div class="card"><p>No API providers added yet.</p></div>';
-  return;
- }
- $("providerList").innerHTML=list.map((p,i)=>`
- <div class="provider">
-  <div class="section-head">
-   <strong>${escapeHtml(p.name)}</strong>
-   <span class="badge">Priority ${i+1}</span>
-  </div>
-  <p>${escapeHtml(p.model)}<br>${escapeHtml(p.baseUrl)}</p>
-  <div class="provider-actions">
-   <button class="btn small" data-action="up" data-id="${p.id}" ${i===0?"disabled":""}>↑</button>
-   <button class="btn small" data-action="down" data-id="${p.id}" ${i===list.length-1?"disabled":""}>↓</button>
-   <button class="btn small" data-action="test" data-id="${p.id}">Test</button>
-   <button class="btn small" data-action="edit" data-id="${p.id}">Edit</button>
-   <button class="btn small danger" data-action="delete" data-id="${p.id}">Delete</button>
-  </div>
-  <div class="status" id="status-${p.id}"></div>
- </div>`).join("");
-
- $("providerList").querySelectorAll("button").forEach(btn=>{
-  btn.onclick=()=>providerAction(btn.dataset.action,btn.dataset.id);
+ $("providerList").innerHTML="";
+ if(!list.length){$("providerList").innerHTML="<p>No custom API providers added. Server AI is active.</p>";return}
+ list.forEach((p,i)=>{
+  const item=document.createElement("div");
+  item.className="provider";
+  const title=document.createElement("strong");
+  title.textContent=p.name+" — Priority "+(i+1);
+  const info=document.createElement("p");
+  info.textContent=p.model+" · "+p.baseUrl;
+  const actions=document.createElement("div");
+  actions.className="actions";
+  const make=(text,fn,disabled=false)=>{
+   const b=document.createElement("button");
+   b.className="btn small";b.textContent=text;b.disabled=disabled;b.onclick=fn;return b;
+  };
+  const status=document.createElement("p");
+  status.className="status";
+  actions.append(
+   make("↑",()=>moveProvider(i,-1),i===0),
+   make("↓",()=>moveProvider(i,1),i===list.length-1),
+   make("Test",async()=>{status.textContent="Testing...";try{status.textContent="✓ "+await testOne(p)}catch(e){status.textContent="✕ "+e.message}}),
+   make("Edit",()=>openProviderForm(p)),
+   make("Delete",()=>{if(confirm("Delete "+p.name+"?")){const a=getProviders();a.splice(i,1);write(STORAGE.providers,a);renderProviders()}})
+  );
+  item.append(title,info,actions,status);
+  $("providerList").appendChild(item);
  });
 }
-
-function escapeHtml(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+function moveProvider(i,d){
+ const list=getProviders(),n=i+d;
+ if(n<0||n>=list.length)return;
+ [list[i],list[n]]=[list[n],list[i]];
+ write(STORAGE.providers,list);renderProviders();
 }
-
-async function providerAction(action,id){
- const list=getProviders();
- const index=list.findIndex(p=>p.id===id);
- if(index<0)return;
- const p=list[index];
-
- if(action==="edit"){openProviderForm(p);return}
- if(action==="delete"){
-  if(!confirm("Delete "+p.name+"?"))return;
-  list.splice(index,1);
-  write(STORAGE.providers,list);
-  providers=list;renderProviders();renderHome();return;
- }
- if(action==="up"||action==="down"){
-  const next=index+(action==="up"?-1:1);
-  if(next<0||next>=list.length)return;
-  [list[index],list[next]]=[list[next],list[index]];
-  write(STORAGE.providers,list);
-  renderProviders();renderHome();return;
- }
- if(action==="test"){
-  setStatus("status-"+id,"Testing connection...");
-  try{
-   const result=await testProvider(p);
-   setStatus("status-"+id,"✓ Connected: "+result.slice(0,120));
-  }catch(err){
-   setStatus("status-"+id,"✕ "+errorText(err));
-  }
- }
-}
-
 function addPreset(name){
  const preset=PRESETS[name];
  if(!preset)return;
  const existing=getProviders().find(p=>p.name===name);
- openProviderForm(existing||{
-  id:null,name:preset.name,baseUrl:preset.baseUrl,key:"",model:preset.model
+ openProviderForm(existing||{...preset,id:null,key:""});
+}
+
+/* ================= IMAGE TO PDF TOOL ================= */
+function openImageTool(){
+ imageFiles=[];
+ showScreen("chatScreen");
+ $("chatTitle").textContent="🖼️ Image to PDF";
+ $("messages").innerHTML=`
+ <div class="card">
+  <h2>Select your images</h2>
+  <p>Choose multiple JPG, PNG or WebP images. Reorder them before creating your PDF.</p>
+  <input id="imagePicker" type="file" accept="image/*" multiple>
+  <div id="imageList"></div>
+  <label>PDF file name</label>
+  <input id="pdfName" value="my-images">
+  <button class="btn primary" id="convertImages" style="margin-top:13px">Convert and download PDF</button>
+  <p id="pdfStatus" class="status"></p>
+ </div>`;
+ $("userInput").parentElement.classList.add("hidden");
+ $("imagePicker").onchange=e=>{
+  imageFiles=Array.from(e.target.files||[]);
+  renderImageFiles();
+ };
+ $("convertImages").onclick=convertImagesToPdf;
+}
+function renderImageFiles(){
+ const list=$("imageList");
+ list.innerHTML="";
+ imageFiles.forEach((file,i)=>{
+  const item=document.createElement("div");
+  item.className="image-item";
+  const img=document.createElement("img");
+  img.src=URL.createObjectURL(file);
+  const name=document.createElement("span");
+  name.textContent=(i+1)+". "+file.name;
+  const up=document.createElement("button");
+  up.className="btn small";up.textContent="↑";up.disabled=i===0;
+  up.onclick=()=>{[imageFiles[i-1],imageFiles[i]]=[imageFiles[i],imageFiles[i-1]];renderImageFiles()};
+  const down=document.createElement("button");
+  down.className="btn small";down.textContent="↓";down.disabled=i===imageFiles.length-1;
+  down.onclick=()=>{[imageFiles[i+1],imageFiles[i]]=[imageFiles[i],imageFiles[i+1]];renderImageFiles()};
+  const remove=document.createElement("button");
+  remove.className="btn small danger";remove.textContent="×";
+  remove.onclick=()=>{imageFiles.splice(i,1);renderImageFiles()};
+  item.append(img,name,up,down,remove);
+  list.appendChild(item);
  });
+}
+async function convertImagesToPdf(){
+ if(!imageFiles.length){setStatus("pdfStatus","Please select at least one image.");return}
+ if(!window.jspdf?.jsPDF){setStatus("pdfStatus","PDF library unavailable. Check internet.");return}
+ const button=$("convertImages");
+ button.disabled=true;
+ setStatus("pdfStatus","Creating PDF...");
+ try{
+  const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+  for(let i=0;i<imageFiles.length;i++){
+   const file=imageFiles[i];
+   if(!file.type.startsWith("image/"))continue;
+   const data=await readImage(file);
+   const dimensions=await getImageDimensions(data);
+   const pageW=210,pageH=297,margin=8;
+   const ratio=Math.min((pageW-margin*2)/dimensions.width,(pageH-margin*2)/dimensions.height);
+   const w=dimensions.width*ratio,h=dimensions.height*ratio;
+   if(i>0)pdf.addPage();
+   pdf.addImage(data,getImageFormat(file.type), (pageW-w)/2,(pageH-h)/2,w,h);
+  }
+  const filename=($("pdfName").value.trim()||"images").replace(/[^a-z0-9_-]/gi,"_");
+  pdf.save(filename+".pdf");
+  setStatus("pdfStatus","PDF downloaded successfully.");
+ }catch(error){setStatus("pdfStatus","Conversion failed: "+error.message)}
+ finally{button.disabled=false}
+}
+function readImage(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(new Error("Could not read "+file.name));
+  reader.readAsDataURL(file);
+ });
+}
+function getImageDimensions(data){
+ return new Promise((resolve,reject)=>{
+  const img=new Image();
+  img.onload=()=>resolve({width:img.naturalWidth,height:img.naturalHeight});
+  img.onerror=()=>reject(new Error("Invalid image"));
+  img.src=data;
+ });
+}
+function getImageFormat(type){
+ if(type==="image/png")return "PNG";
+ if(type==="image/webp")return "WEBP";
+ return "JPEG";
+}
+
+/* ================= ADMIN ================= */
+async function createAgent(){
+ const password=$("adminPassword").value;
+ const idea=$("adminIdea").value.trim();
+ if(!password||!idea){setStatus("adminStatus","Enter password and agent idea.");return}
+ const button=$("createAgent");
+ button.disabled=true;
+ setStatus("adminStatus","Generating your agent...");
+ $("adminResult").textContent="";
+ try{
+  const response=await fetch("/api/generate-agent",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({password,idea})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Agent creation failed.");
+  $("adminResult").textContent=JSON.stringify(data.agent,null,2);
+  setStatus("adminStatus","Agent created and saved. Vercel will redeploy the project.");
+  await loadAgents();
+ }catch(error){setStatus("adminStatus",error.message)}
+ finally{button.disabled=false}
 }
 
 /* ================= EVENTS ================= */
-
-$("langBtn").onclick=()=>{
- language=language==="en"?"hi":"en";
- localStorage.setItem(STORAGE.language,language);
- $("langBtn").textContent=language==="en"?"हिन्दी":"English";
- renderHome();
-};
-
-$("keysBtn").onclick=()=>{
- renderProviders();
- showScreen("keysScreen");
-};
-
-$("backHomeBtn").onclick=()=>{renderHome();showScreen("home")};
-$("backBtn").onclick=()=>{renderHome();showScreen("home")};
+$("settingsBtn").onclick=()=>{renderProviders();showScreen("settingsScreen")};
+$("settingsBack").onclick=()=>{showScreen("home")};
+$("backBtn").onclick=()=>{showScreen("home");$("userInput").parentElement.classList.remove("hidden")};
 $("sendBtn").onclick=sendMessage;
-$("clearInput").onclick=()=>{$("userInput").value="";$("userInput").focus()};
 $("userInput").addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){
-  e.preventDefault();sendMessage();
- }
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}
 });
-
+$("clearInput").onclick=()=>{$("userInput").value=""};
 $("clearBtn").onclick=()=>{
- if(!currentAgent)return;
- if(confirm("Clear "+currentAgent.name+" chat history?")){
-  const all=getHistory();
-  delete all[currentAgent.id];
-  write(STORAGE.history,all);
-  renderMessages();
+ if(currentAgent&&confirm("Clear this agent's chat history?")){
+  const history=allHistory();delete history[currentAgent.id];write(STORAGE.history,history);renderMessages();
  }
 };
-
 $("addProvider").onclick=()=>openProviderForm();
 $("saveProvider").onclick=saveProvider;
 $("cancelProvider").onclick=()=>$("providerForm").classList.add("hidden");
-
 $("testProvider").onclick=async()=>{
- const p=formProvider();
- const error=validateProvider(p);
+ const p=formProvider(),error=validateProvider(p);
  if(error){setStatus("providerStatus",error);return}
  setStatus("providerStatus","Testing...");
- try{
-  const result=await testProvider(p);
-  setStatus("providerStatus","✓ "+result);
- }catch(err){
-  setStatus("providerStatus","✕ "+errorText(err));
+ try{setStatus("providerStatus","✓ "+await testOne(p))}
+ catch(e){setStatus("providerStatus","✕ "+e.message)}
+};
+document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>addPreset(b.dataset.preset));
+$("removeAll").onclick=()=>{
+ if(confirm("Remove all custom API keys?")){
+  localStorage.removeItem(STORAGE.providers);providers=[];renderProviders();
  }
 };
-
-document.querySelectorAll("[data-preset]").forEach(btn=>{
- btn.onclick=()=>addPreset(btn.dataset.preset);
-});
-
+$("showOnboarding").onclick=()=>showScreen("onboardingScreen");
+$("skipOnboarding").onclick=()=>showScreen("home");
+$("finishOnboarding").onclick=()=>showScreen("home");
 $("saveFirst").onclick=()=>{
  const key=$("firstKey").value.trim();
- if(!key){setStatus("onboardStatus","Please paste your API key.");return}
+ if(!key){setStatus("onboardStatus","Paste your API key first.");return}
  const list=getProviders();
- list.push({
-  id:makeId(),name:"Gemini",
-  baseUrl:PRESETS.Gemini.baseUrl,
-  model:PRESETS.Gemini.model,key
- });
+ list.push({id:makeId(),...PRESETS.Gemini,key});
  write(STORAGE.providers,list);
  providers=list;
- $("firstKey").value="";
- renderHome();
- showScreen("home");
+ setStatus("onboardStatus","API key saved in this browser.");
 };
-
-$("trialFirst").onclick=()=>{
- localStorage.setItem(STORAGE.trialEnabled,"true");
- renderHome();
- showScreen("home");
+$("adminToggle").onclick=e=>{
+ e.preventDefault();
+ $("adminPanel").classList.toggle("hidden");
 };
-
-$("removeAll").onclick=()=>{
- if(confirm("Remove all API keys from this browser?")){
-  localStorage.removeItem(STORAGE.providers);
-  providers=[];
-  renderProviders();renderHome();
- }
-};
+$("createAgent").onclick=createAgent;
+function toggleLanguage(){
+ language=language==="en"?"hi":"en";
+ localStorage.setItem(STORAGE.language,language);
+ $("langBtn").textContent=language==="en"?"हिन्दी":"English";
+ document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[language]);
+}
+$("langBtn").onclick=toggleLanguage;
+$("settingsLang").onclick=toggleLanguage;
 
 if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("/sw.js").catch(console.error);
- });
+ window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(console.error));
 }
 
-init();
+$("langBtn").textContent=language==="en"?"हिन्दी":"English";
+document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[language]);
+loadAgents();
 </script>
 </body>
 </html>
