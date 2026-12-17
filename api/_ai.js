@@ -5,7 +5,7 @@ const PROVIDERS = [
     name: "Gemini",
     key: "GEMINI_API_KEY",
     url: "https://generativelanguage.googleapis.com/v1beta/openai",
-    model: "gemini-2.0-flash"
+    model: "gemini-flash-latest"
   },
   {
     name: "Groq",
