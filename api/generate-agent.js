@@ -36,30 +36,7 @@ async function readGeneratedAgents() {
 }
 
 async function loadBaseAgents(req) {
-  const host = req.headers.host;
-
-  if (!host) {
-    throw new Error("Missing request host");
-  }
-
-  const protocol = req.headers["x-forwarded-proto"] || "https";
-  const url = `${protocol}://${host}/agents-base.json`;
-
-  const response = await fetch(url, {
-    cache: "no-store"
-  });
-
-  if (!response.ok) {
-    throw new Error("Could not load agents-base.json");
-  }
-
-  const agents = await response.json();
-
-  if (!Array.isArray(agents)) {
-    throw new Error("Invalid agents-base.json format");
-  }
-
-  return agents;
+  return require("../agents-base.json");
 }
 
 function extractJson(text) {
