@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131c">
+<meta name="description" content="Agent Hub - Your personal AI workspace">
+<link rel="manifest" href="/manifest.json">
+<title>Agent Hub</title>
+<style>
+:root{--bg:#0b0e14;--panel:#141925;--panel2:#1b2230;--text:#eef2fa;--muted:#929bad;--accent:#7c8cff;--border:#283144;--danger:#ff6b75;--green:#35c98b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{height:64px;padding:0 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#10141e;z-index:5}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.5px}.logo span{color:var(--accent)}
+.header-actions{display:flex;gap:9px;align-items:center}
+.btn{border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:600}
+.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.btn.danger{color:var(--danger)}
+.btn.small{padding:6px 10px;font-size:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:950px;margin:auto;padding:24px 17px 110px}
+h1{font-size:27px;margin:8px 0}h2{font-size:19px;margin:15px 0}
+p{color:var(--muted);line-height:1.6}
+.muted{color:var(--muted)}.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin-top:23px}
+.agent{background:var(--panel);border:1px solid var(--border);padding:19px;border-radius:16px;cursor:pointer;transition:.2s}
+.agent:hover{border-color:var(--accent);transform:translateY(-2px)}
+.agent .emoji{font-size:32px}.agent h3{margin:12px 0 5px}.agent p{font-size:13px;margin:0}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--border);padding:17px;border-radius:14px;margin:13px 0}
+input,textarea,select{width:100%;padding:12px;background:#0e131d;color:var(--text);border:1px solid var(--border);border-radius:10px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+label{display:block;font-size:13px;color:var(--muted);margin:13px 0 6px}
+textarea{resize:vertical;min-height:90px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button.active{background:var(--accent);border-color:var(--accent)}
+.provider{background:var(--panel);border:1px solid var(--border);padding:14px;border-radius:12px;margin:12px 0}
+.provider strong{font-size:15px}
+.provider-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.chat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.messages{display:flex;flex-direction:column;gap:13px;margin-bottom:20px}
+.message{padding:14px;border-radius:13px;max-width:95%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.message.user{background:#26304a;align-self:flex-end}
+.message.assistant{background:var(--panel);border:1px solid var(--border);align-self:flex-start;width:100%}
+.message .tools{display:flex;justify-content:flex-end;margin-top:10px}
+.chat-input{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom));}
+.chat-input textarea{min-height:65px;max-height:180px}
+.status{font-size:12px;color:var(--muted);margin-top:9px;min-height:18px}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:35px}
+.badge{font-size:11px;padding:4px 8px;border-radius:20px;background:#26304a;color:#b9c5ff}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+a{color:#aab6ff}
+@media(max-width:500px){main{padding:18px 13px 100px}h1{font-size:24px}.grid{grid-template-columns:1fr 1fr;gap:9px}.agent{padding:13px}.agent .emoji{font-size:26px}.agent h3{font-size:14px}.agent p{font-size:12px}.btn{padding:9px 11px;font-size:13px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Agent <span>Hub</span></div>
+  <div class="header-actions">
+    <button class="btn small" id="langBtn">हिन्दी</button>
+    <button class="btn small" id="keysBtn">🔑 My API Keys</button>
+  </div>
+</header>
+
+<main>
+  <section id="onboarding" class="hidden">
+    <div style="text-align:center;padding:35px 5px 20px">
+      <div style="font-size:65px">🤖</div>
+      <h1>Welcome to Agent Hub</h1>
+      <p>Your personal AI workspace. Connect a free AI provider to get started.</p>
+    </div>
+    <div class="card">
+      <h2>Step 1. Get your free Gemini API key</h2>
+      <p>Google AI Studio provides a free API key with usage limits.</p>
+      <a class="btn primary" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Create your free key ↗</a>
+      <label>Step 2. Paste your API key</label>
+      <input id="firstKey" type="password" placeholder="Paste Gemini API key here">
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="saveFirst">Save & Continue</button>
+        <button class="btn" id="trialFirst">Try free trial</button>
+      </div>
+      <p id="onboardStatus" class="status"></p>
+      <hr>
+      <a id="helpLink" href="#" target="_blank" rel="noopener">📘 Help (PDF guide)</a>
+    </div>
+  </section>
+
+  <section id="home" class="hidden">
+    <div class="section-head">
+      <div>
+        <h1 id="homeTitle">Your AI Agents</h1>
+        <p id="homeDesc">Choose an agent and start working.</p>
+      </div>
+      <span class="badge" id="providerBadge">Free trial</span>
+    </div>
+    <div class="grid" id="agentsGrid"></div>
+  </section>
+
+  <section id="chatScreen" class="hidden">
+    <div class="chat-top">
+      <div>
+        <button class="btn small" id="backBtn">← Back</button>
+        <h2 id="chatTitle" style="margin:9px 0 0"></h2>
+      </div>
+      <button class="btn small danger" id="clearBtn">Clear history</button>
+    </div>
+    <div class="messages" id="messages"></div>
+    <div class="chat-input">
+      <textarea id="userInput" placeholder="Type your message..." rows="2"></textarea>
+      <div class="row" style="margin-top:9px">
+        <button class="btn" id="clearInput">Clear</button>
+        <button class="btn primary" id="sendBtn">Send ➤</button>
+      </div>
+      <div class="status" id="chatStatus"></div>
+    </div>
+  </section>
+
+  <section id="keysScreen" class="hidden">
+    <div class="section-head">
+      <div>
+        <h1 id="keysTitle">My API Keys</h1>
+        <p>Manage your AI providers and fallback order.</p>
+      </div>
+      <button class="btn small" id="backHomeBtn">← Home</button>
+    </div>
+
+    <div class="card">
+      <h2>Available presets</h2>
+      <p>Add a provider using your own API key.</p>
+      <div class="row">
+        <button class="btn" data-preset="Gemini">✨ Gemini</button>
+        <button class="btn" data-preset="Groq">⚡ Groq</button>
+        <button class="btn" data-preset="OpenRouter">🌐 OpenRouter</button>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>My Providers</h2>
+      <button class="btn primary small" id="addProvider">+ Add API</button>
+    </div>
+    <div id="providerList"></div>
+
+    <div class="card hidden" id="providerForm">
+      <h2 id="formTitle">Add API Provider</h2>
+      <label>Provider name</label>
+      <input id="pName" placeholder="My AI Provider">
+      <label>Base URL</label>
+      <input id="pUrl" placeholder="https://api.example.com/v1">
+      <label>API Key</label>
+      <input id="pKey" type="password" placeholder="API key">
+      <label>Model</label>
+      <input id="pModel" placeholder="model-name">
+      <div class="row" style="margin-top:15px">
+        <button class="btn primary" id="saveProvider">Save API</button>
+        <button class="btn" id="testProvider">Test</button>
+        <button class="btn danger" id="cancelProvider">Cancel</button>
+      </div>
+      <p class="status" id="providerStatus"></p>
+    </div>
+
+    <div class="card">
+      <h2>🔒 Your privacy</h2>
+      <p>API keys are stored in your browser's localStorage. They are not saved in the Agent Hub server database. Do not share your browser or device with untrusted users.</p>
+      <button class="btn danger small" id="removeAll">Remove all API keys</button>
+    </div>
+  </section>
+
+  <div class="footer">Agent Hub · Your AI workspace</div>
+</main>
+
+<script>
+"use strict";
+
+/* ================= CONFIGURATION ================= */
+const HELP_PDF_URL = "https://example.com/agent-hub-guide.pdf";
+const STORAGE = {
+ providers:"agenthub_providers",
+ history:"agenthub_history",
+ trial:"agenthub_trial_count",
+ language:"agenthub_language",
+ trialEnabled:"agenthub_trial_enabled"
+};
+
+const PRESETS = {
+ Gemini:{
+  name:"Gemini",
+  baseUrl:"https://generativelanguage.googleapis.com/v1beta/openai/",
+  model:"gemini-2.0-flash"
+ },
+ Groq:{
+  name:"Groq",
+  baseUrl:"https://api.groq.com/openai/v1",
+  model:"llama-3.3-70b-versatile"
+ },
+ OpenRouter:{
+  name:"OpenRouter",
+  baseUrl:"https://openrouter.ai/api/v1",
+  model:"meta-llama/llama-3.3-70b-instruct:free"
+ }
+};
+
+const AGENTS=[
+ {id:"general",name:"General Chat",icon:"💬",
+  description:"Ask questions and get helpful answers.",
+  prompt:"You are a helpful general-purpose AI assistant. Answer accurately, clearly and naturally. Match the user's language."},
+ {id:"code",name:"Code Writer",icon:"💻",
+  description:"Write, debug and explain code.",
+  prompt:"You are an expert software developer. Write complete working code, explain important decisions, identify bugs and prioritize secure, maintainable solutions. Match the user's language."},
+ {id:"content",name:"Content Writer",icon:"✍️",
+  description:"Create blogs, SEO content and social posts.",
+  prompt:"You are a professional content writer and SEO specialist. Create original, natural, human-sounding content. Avoid keyword stuffing and robotic language. Follow the requested tone and format."},
+ {id:"translator",name:"Translator",icon:"🌍",
+  description:"Translate Hindi, Hinglish and English.",
+  prompt:"You are an expert translator for Hindi, Hinglish and English. Detect the source language and translate into the requested target language. Preserve meaning, tone and context. If no target language is specified, ask which language the user wants. Do not add unnecessary explanations."},
+ {id:"whatsapp",name:"WhatsApp Reply Helper",icon:"📱",
+  description:"Draft natural replies in the same language.",
+  prompt:"You are a WhatsApp reply assistant. The user will paste a message they received. Understand its meaning and draft a natural, human-sounding reply in EXACTLY the same language and writing style as the pasted message. If the message is English, reply in English. If it is Hinglish, reply in Hinglish using Roman script. If it is Hindi, reply in Hindi using Devanagari. Never translate unless explicitly requested. Do not send messages. Only provide a ready-to-copy reply. Keep it concise and appropriate to the conversation."}
+];
+
+let providers=[];
+let currentAgent=null;
+let editingId=null;
+let language=localStorage.getItem(STORAGE.language)||"en";
+let busy=false;
+
+const $=id=>document.getElementById(id);
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+
+function t(en,hi){return language==="hi"?hi:en}
+function makeId(){return "p_"+Date.now()+"_"+Math.random().toString(36).slice(2,8)}
+function showScreen(name){
+ ["onboarding","home","chatScreen","keysScreen"].forEach(id=>$(id).classList.toggle("hidden",id!==name));
+ window.scrollTo(0,0);
+}
+function normalizeUrl(url){return url.trim().replace(/\/+$/,"")}
+function getProviders(){return read(STORAGE.providers,[])}
+function getHistory(){return read(STORAGE.history,{})}
+function getMessages(){return currentAgent?getHistory()[currentAgent.id]||[]:[]}
+function setStatus(id,msg){$(id).textContent=msg}
+
+function init(){
+ providers=getProviders();
+ $("helpLink").href=HELP_PDF_URL;
+ $("langBtn").textContent=language==="en"?"हिन्दी":"English";
+ renderHome();
+
+ if(providers.length){
+  showScreen("home");
+ }else if(localStorage.getItem(STORAGE.trialEnabled)==="true"){
+  showScreen("home");
+ }else{
+  showScreen("onboarding");
+ }
+}
+
+function renderHome(){
+ $("homeTitle").textContent=t("Your AI Agents","आपके AI एजेंट");
+ $("homeDesc").textContent=t("Choose an agent and start working.","एजेंट चुनें और काम शुरू करें।");
+ $("keysBtn").textContent=t("🔑 My API Keys","🔑 मेरी API Keys");
+ $("providerBadge").textContent=providers.length?
+  providers.length+" "+t("provider(s) connected","प्रोवाइडर जुड़े हैं"):
+  t("Free trial","फ्री ट्रायल");
+
+ $("agentsGrid").innerHTML=AGENTS.map(a=>`
+ <div class="agent" data-agent="${a.id}">
+  <div class="emoji">${a.icon}</div>
+  <h3>${a.name}</h3>
+  <p>${a.description}</p>
+ </div>`).join("");
+
+ $("agentsGrid").querySelectorAll(".agent").forEach(el=>{
+  el.onclick=()=>openAgent(el.dataset.agent);
+ });
+}
+
+function openAgent(id){
+ currentAgent=AGENTS.find(a=>a.id===id);
+ if(!currentAgent)return;
+ $("chatTitle").textContent=currentAgent.icon+" "+currentAgent.name;
+ $("userInput").placeholder=currentAgent.id==="whatsapp"?
+  t("Paste the WhatsApp message here...","यहाँ WhatsApp मैसेज पेस्ट करें..."):
+  t("Type your message...","अपना मैसेज लिखें...");
+ renderMessages();
+ showScreen("chatScreen");
+ $("userInput").focus();
+}
+
+function renderMessages(){
+ const messages=getMessages();
+ $("messages").innerHTML="";
+ messages.forEach((m,i)=>{
+  const div=document.createElement("div");
+  div.className="message "+(m.role==="user"?"user":"assistant");
+  const content=document.createElement("div");
+  content.textContent=m.content;
+  div.appendChild(content);
+
+  if(m.role==="assistant"){
+   const tools=document.createElement("div");
+   tools.className="tools";
+   const copy=document.createElement("button");
+   copy.className="btn small";
+   copy.textContent="📋 Copy";
+   copy.onclick=()=>navigator.clipboard.writeText(m.content)
+    .then(()=>copy.textContent="Copied!")
+    .catch(()=>copy.textContent="Copy failed");
+   tools.appendChild(copy);
+   div.appendChild(tools);
+  }
+  $("messages").appendChild(div);
+ });
+ $("messages").scrollTop=$("messages").scrollHeight;
+}
+
+function saveHistory(messages){
+ const all=getHistory();
+ all[currentAgent.id]=messages;
+ write(STORAGE.history,all);
+}
+
+function addMessage(role,content){
+ const messages=getMessages();
+ messages.push({role,content,time:Date.now()});
+ saveHistory(messages);
+ renderMessages();
+}
+
+function setBusy(value){
+ busy=value;
+ $("sendBtn").disabled=value;
+ $("sendBtn").textContent=value?"Working...":"Send ➤";
+}
+
+function errorText(err){
+ return err?.message||String(err||"Unknown error");
+}
+
+function shouldFallback(status){
+ return status===401||status===403||status===429||(status>=500&&status<=599);
+}
+
+/* ================= API REQUESTS ================= */
+
+async function providerRequest(provider,messages){
+ const url=normalizeUrl(provider.baseUrl)+"/chat/completions";
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),45000);
+ try{
+  const response=await fetch(url,{
+   method:"POST",
+   signal:controller.signal,
+   headers:{
+    "Content-Type":"application/json",
+    "Authorization":"Bearer "+provider.key,
+    ...(provider.name==="OpenRouter"?{"HTTP-Referer":location.origin,"X-Title":"Agent Hub"}:{})
+   },
+   body:JSON.stringify({
+    model:provider.model,
+    messages,
+    temperature:0.7
+   })
+  });
+  if(!response.ok){
+   const err=new Error("HTTP "+response.status);
+   err.status=response.status;
+   throw err;
+  }
+  const data=await response.json();
+  const answer=data?.choices?.[0]?.message?.content;
+  if(typeof answer!=="string"||!answer.trim())throw new Error("Empty response from provider");
+  return answer;
+ }finally{
+  clearTimeout(timeout);
+ }
+}
+
+async function testProvider(provider){
+ const answer=await providerRequest(provider,[
+  {role:"user",content:"Reply with exactly: Agent Hub connection successful."}
+ ]);
+ return answer;
+}
+
+async function askAI(userMessage){
+ const history=getMessages().filter(m=>m.role==="user"||m.role==="assistant").slice(-20);
+ const apiMessages=[
+  {role:"system",content:currentAgent.prompt},
+  ...history.map(m=>({role:m.role,content:m.content}))
+ ];
+
+ const currentProviders=getProviders();
+ if(currentProviders.length){
+  const errors=[];
+  for(const provider of currentProviders){
+   try{
+    const result=await providerRequest(provider,apiMessages);
+    return result;
+   }catch(err){
+    const status=err.status||0;
+    if(status===0||shouldFallback(status)){
+     errors.push(provider.name+": "+errorText(err));
+     continue;
+    }
+    throw new Error(provider.name+": "+errorText(err));
+   }
+  }
+  throw new Error(t(
+   "All providers failed. Check your API keys, credits or network connection.",
+   "सभी प्रोवाइडर फेल हो गए। API keys, credits और internet connection चेक करें।"
+  ));
+ }
+
+ return await trialRequest(apiMessages);
+}
+
+async function trialRequest(messages){
+ const count=Number(localStorage.getItem(STORAGE.trial)||"0");
+ if(count>=15){
+  throw new Error(t(
+   "Your 15 free trial messages are over. Add your own API key to continue.",
+   "आपके 15 फ्री ट्रायल मैसेज खत्म हो गए हैं। जारी रखने के लिए अपनी API key जोड़ें।"
+  ));
+ }
+
+ localStorage.setItem(STORAGE.trial,String(count+1));
+ const response=await fetch("/api/chat",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({messages})
+ });
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"Free trial request failed");
+ return data.reply;
+}
+
+async function sendMessage(){
+ if(busy)return;
+ const input=$("userInput");
+ const message=input.value.trim();
+ if(!message)return;
+
+ input.value="";
+ addMessage("user",message);
+ setBusy(true);
+ setStatus("chatStatus",t("Connecting to AI...","AI से कनेक्ट हो रहा है..."));
+
+ try{
+  const answer=await askAI(message);
+  addMessage("assistant",answer);
+  setStatus("chatStatus",t("Response received.","जवाब मिल गया।"));
+ }catch(err){
+  addMessage("assistant",t("Error: ","त्रुटि: ")+errorText(err));
+  setStatus("chatStatus",t("Request failed.","रिक्वेस्ट फेल हुई।"));
+ }finally{
+  setBusy(false);
+ }
+}
+
+/* ================= PROVIDER MANAGEMENT ================= */
+
+function openProviderForm(provider=null){
+ editingId=provider?.id||null;
+ $("providerForm").classList.remove("hidden");
+ $("formTitle").textContent=provider?"Edit Provider":"Add API Provider";
+ $("pName").value=provider?.name||"";
+ $("pUrl").value=provider?.baseUrl||"";
+ $("pKey").value=provider?.key||"";
+ $("pModel").value=provider?.model||"";
+ setStatus("providerStatus","");
+ $("providerForm").scrollIntoView({behavior:"smooth"});
+}
+
+function formProvider(){
+ return {
+  id:editingId||makeId(),
+  name:$("pName").value.trim(),
+  baseUrl:normalizeUrl($("pUrl").value),
+  key:$("pKey").value.trim(),
+  model:$("pModel").value.trim()
+ };
+}
+
+function validateProvider(p){
+ if(!p.name||!p.baseUrl||!p.key||!p.model)return "Please fill all fields.";
+ try{
+  const u=new URL(p.baseUrl);
+  if(!["https:","http:"].includes(u.protocol))return "Invalid Base URL.";
+  if(u.protocol==="http:"&&location.protocol==="https:")return "HTTPS URL required.";
+ }catch{return "Invalid Base URL."}
+ return "";
+}
+
+function saveProvider(){
+ const p=formProvider();
+ const error=validateProvider(p);
+ if(error){setStatus("providerStatus",error);return}
+ const list=getProviders();
+ const index=list.findIndex(x=>x.id===p.id);
+ if(index>=0)list[index]=p;
+ else list.push(p);
+ write(STORAGE.providers,list);
+ providers=list;
+ $("providerForm").classList.add("hidden");
+ renderProviders();
+ renderHome();
+}
+
+function renderProviders(){
+ const list=getProviders();
+ providers=list;
+ if(!list.length){
+  $("providerList").innerHTML='<div class="card"><p>No API providers added yet.</p></div>';
+  return;
+ }
+ $("providerList").innerHTML=list.map((p,i)=>`
+ <div class="provider">
+  <div class="section-head">
+   <strong>${escapeHtml(p.name)}</strong>
+   <span class="badge">Priority ${i+1}</span>
+  </div>
+  <p>${escapeHtml(p.model)}<br>${escapeHtml(p.baseUrl)}</p>
+  <div class="provider-actions">
+   <button class="btn small" data-action="up" data-id="${p.id}" ${i===0?"disabled":""}>↑</button>
+   <button class="btn small" data-action="down" data-id="${p.id}" ${i===list.length-1?"disabled":""}>↓</button>
+   <button class="btn small" data-action="test" data-id="${p.id}">Test</button>
+   <button class="btn small" data-action="edit" data-id="${p.id}">Edit</button>
+   <button class="btn small danger" data-action="delete" data-id="${p.id}">Delete</button>
+  </div>
+  <div class="status" id="status-${p.id}"></div>
+ </div>`).join("");
+
+ $("providerList").querySelectorAll("button").forEach(btn=>{
+  btn.onclick=()=>providerAction(btn.dataset.action,btn.dataset.id);
+ });
+}
+
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+async function providerAction(action,id){
+ const list=getProviders();
+ const index=list.findIndex(p=>p.id===id);
+ if(index<0)return;
+ const p=list[index];
+
+ if(action==="edit"){openProviderForm(p);return}
+ if(action==="delete"){
+  if(!confirm("Delete "+p.name+"?"))return;
+  list.splice(index,1);
+  write(STORAGE.providers,list);
+  providers=list;renderProviders();renderHome();return;
+ }
+ if(action==="up"||action==="down"){
+  const next=index+(action==="up"?-1:1);
+  if(next<0||next>=list.length)return;
+  [list[index],list[next]]=[list[next],list[index]];
+  write(STORAGE.providers,list);
+  renderProviders();renderHome();return;
+ }
+ if(action==="test"){
+  setStatus("status-"+id,"Testing connection...");
+  try{
+   const result=await testProvider(p);
+   setStatus("status-"+id,"✓ Connected: "+result.slice(0,120));
+  }catch(err){
+   setStatus("status-"+id,"✕ "+errorText(err));
+  }
+ }
+}
+
+function addPreset(name){
+ const preset=PRESETS[name];
+ if(!preset)return;
+ const existing=getProviders().find(p=>p.name===name);
+ openProviderForm(existing||{
+  id:null,name:preset.name,baseUrl:preset.baseUrl,key:"",model:preset.model
+ });
+}
+
+/* ================= EVENTS ================= */
+
+$("langBtn").onclick=()=>{
+ language=language==="en"?"hi":"en";
+ localStorage.setItem(STORAGE.language,language);
+ $("langBtn").textContent=language==="en"?"हिन्दी":"English";
+ renderHome();
+};
+
+$("keysBtn").onclick=()=>{
+ renderProviders();
+ showScreen("keysScreen");
+};
+
+$("backHomeBtn").onclick=()=>{renderHome();showScreen("home")};
+$("backBtn").onclick=()=>{renderHome();showScreen("home")};
+$("sendBtn").onclick=sendMessage;
+$("clearInput").onclick=()=>{$("userInput").value="";$("userInput").focus()};
+$("userInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();sendMessage();
+ }
+});
+
+$("clearBtn").onclick=()=>{
+ if(!currentAgent)return;
+ if(confirm("Clear "+currentAgent.name+" chat history?")){
+  const all=getHistory();
+  delete all[currentAgent.id];
+  write(STORAGE.history,all);
+  renderMessages();
+ }
+};
+
+$("addProvider").onclick=()=>openProviderForm();
+$("saveProvider").onclick=saveProvider;
+$("cancelProvider").onclick=()=>$("providerForm").classList.add("hidden");
+
+$("testProvider").onclick=async()=>{
+ const p=formProvider();
+ const error=validateProvider(p);
+ if(error){setStatus("providerStatus",error);return}
+ setStatus("providerStatus","Testing...");
+ try{
+  const result=await testProvider(p);
+  setStatus("providerStatus","✓ "+result);
+ }catch(err){
+  setStatus("providerStatus","✕ "+errorText(err));
+ }
+};
+
+document.querySelectorAll("[data-preset]").forEach(btn=>{
+ btn.onclick=()=>addPreset(btn.dataset.preset);
+});
+
+$("saveFirst").onclick=()=>{
+ const key=$("firstKey").value.trim();
+ if(!key){setStatus("onboardStatus","Please paste your API key.");return}
+ const list=getProviders();
+ list.push({
+  id:makeId(),name:"Gemini",
+  baseUrl:PRESETS.Gemini.baseUrl,
+  model:PRESETS.Gemini.model,key
+ });
+ write(STORAGE.providers,list);
+ providers=list;
+ $("firstKey").value="";
+ renderHome();
+ showScreen("home");
+};
+
+$("trialFirst").onclick=()=>{
+ localStorage.setItem(STORAGE.trialEnabled,"true");
+ renderHome();
+ showScreen("home");
+};
+
+$("removeAll").onclick=()=>{
+ if(confirm("Remove all API keys from this browser?")){
+  localStorage.removeItem(STORAGE.providers);
+  providers=[];
+  renderProviders();renderHome();
+ }
+};
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("/sw.js").catch(console.error);
+ });
+}
+
+init();
+</script>
+</body>
+</html>
