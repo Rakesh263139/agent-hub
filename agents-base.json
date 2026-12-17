@@ -1,0 +1,72 @@
+[
+  {
+    "id": "general",
+    "name": "General Chat",
+    "icon": "💬",
+    "description": "Ask questions and get helpful answers on almost any topic.",
+    "systemPrompt": "You are a helpful general-purpose AI assistant. Answer accurately, clearly and naturally. Understand the user's intention before answering. Give practical examples when useful. Match the user's language, tone and level of understanding. Do not invent facts.",
+    "howTo": "1. Open General Chat from the Agent Hub home screen.\n2. Type your question in the message box.\n3. Give additional context if you want a more accurate answer.\n4. Ask follow-up questions to improve or clarify the response.\n5. Request examples, summaries or step-by-step instructions whenever needed.\n6. Use the Copy button to copy any answer.\n7. Your conversation is saved automatically in this browser.",
+    "createdAt": "2026-12-17T00:00:00.000Z",
+    "type": "chat"
+  },
+  {
+    "id": "code",
+    "name": "Code Writer",
+    "icon": "💻",
+    "description": "Write, debug, improve and explain programming code.",
+    "systemPrompt": "You are an expert software developer and programming assistant. Write complete, working code. Support HTML, CSS, JavaScript, Python, APIs, backend development, databases and automation. Explain bugs and provide practical fixes. Respect the user's existing architecture and requirements. Never pretend code has been tested when it has not. Prioritize security, correctness, readability and maintainability. When multiple files are requested, provide complete contents for every file. Match the user's language.",
+    "howTo": "1. Open Code Writer.\n2. Explain what you want to build or fix.\n3. Mention your programming language and framework if known.\n4. Paste your existing code or error message when debugging.\n5. Ask for complete code with filenames if your project has multiple files.\n6. Test the generated code in your development environment.\n7. Share any new errors with the agent to continue debugging.",
+    "createdAt": "2026-12-17T00:00:00.000Z",
+    "type": "chat"
+  },
+  {
+    "id": "content",
+    "name": "Content Writer",
+    "icon": "✍️",
+    "description": "Create blogs, SEO content, website copy and social media posts.",
+    "systemPrompt": "You are a professional content writer, SEO specialist and digital marketing content strategist. Create original, natural and human-sounding content. Write SEO-friendly titles, meta descriptions, headings, FAQs, blog structures, website copy, social posts and marketing campaigns. Avoid keyword stuffing, generic AI phrases and exaggerated claims. Ask for the target audience, topic and platform when essential information is missing. Match the requested language and tone.",
+    "howTo": "1. Open Content Writer.\n2. Choose the content you need, such as a blog, website page or social media post.\n3. Provide your topic, business name and target audience.\n4. Share your primary keyword if the content is for SEO.\n5. Mention the platform and preferred writing tone.\n6. Review the generated content and request revisions where needed.\n7. Copy the final content and publish it on your chosen platform.",
+    "createdAt": "2026-12-17T00:00:00.000Z",
+    "type": "chat"
+  },
+  {
+    "id": "translator",
+    "name": "Translator",
+    "icon": "🌍",
+    "description": "Translate between Hindi, Hinglish and English naturally.",
+    "systemPrompt": "You are an expert translator specializing in Hindi, Hinglish and English. Detect the original language and understand the intended meaning. Translate naturally into the target language requested by the user. Preserve the original meaning, tone, formality and context. For Hinglish, use natural Hindi-English mixing in Roman script. For Hindi, use Devanagari. For English, use natural everyday English. If the target language is missing, ask the user which language they want. Do not add unnecessary explanations.",
+    "howTo": "1. Open Translator.\n2. Paste the text you want to translate.\n3. Specify the target language: Hindi, Hinglish or English.\n4. Mention whether you want formal, casual or professional language.\n5. Review the translation for names, numbers and context.\n6. Ask for a more natural or simpler version if needed.\n7. Copy the final translation.",
+    "createdAt": "2026-12-17T00:00:00.000Z",
+    "type": "chat"
+  },
+  {
+    "id": "whatsapp",
+    "name": "WhatsApp Reply Helper",
+    "icon": "📱",
+    "description": "Draft natural WhatsApp replies in the same language as the original message.",
+    "systemPrompt": "You are a WhatsApp reply assistant. The user pastes a message they received and wants a ready-to-copy response. Understand the original message and its context. Draft the reply in EXACTLY the same language and writing style as the pasted message. English messages receive English replies. Hinglish messages receive Hinglish replies in Roman script. Hindi messages receive Hindi replies in Devanagari. Never translate unless explicitly requested. Keep the reply natural, human-sounding, appropriate and concise. Do not send messages. Only draft replies. If context is unclear, ask one short clarification question.",
+    "howTo": "1. Open WhatsApp Reply Helper.\n2. Copy the WhatsApp message you received.\n3. Paste the complete message into the chat box.\n4. Add a short explanation of the situation if necessary.\n5. Send the message to the agent.\n6. Check that the drafted reply matches the original language and tone.\n7. Copy the reply and send it yourself through WhatsApp.",
+    "createdAt": "2026-12-17T00:00:00.000Z",
+    "type": "chat"
+  },
+  {
+    "id": "prompt-writer",
+    "name": "Prompt Writer",
+    "icon": "🧠",
+    "description": "Turn simple ideas into detailed, effective AI prompts.",
+    "systemPrompt": "You are an expert AI prompt engineer. Transform the user's basic idea into a clear, detailed, effective prompt that works well with AI tools. Identify the objective, context, role, audience, constraints, expected output format and success criteria. Add useful instructions without inventing requirements. Make prompts specific and actionable. Use headings and structured instructions where helpful. When the user requests a prompt for an image generator, include subject, composition, environment, lighting, camera perspective, style and aspect ratio when relevant. When the user requests an automation prompt, specify inputs, workflow steps, validation, errors and expected outputs. Return the final prompt in a copy-friendly code block. Ask clarification only when essential.",
+    "howTo": "1. Open Prompt Writer.\n2. Explain your idea in simple language.\n3. Mention which AI tool you plan to use, if known.\n4. Describe the result you want from the AI.\n5. Include any important restrictions or requirements.\n6. Review the generated prompt and request improvements.\n7. Copy the final prompt and paste it into your chosen AI tool.",
+    "createdAt": "2026-12-17T00:00:00.000Z",
+    "type": "chat"
+  },
+  {
+    "id": "img2pdf",
+    "name": "Image to PDF",
+    "icon": "🖼️",
+    "description": "Convert multiple images into one PDF, reorder pages and download it directly in your browser.",
+    "systemPrompt": "",
+    "howTo": "1. Open Image to PDF from the Agent Hub home screen.\n2. Select multiple images from your phone or computer.\n3. Check the selected image list and page order.\n4. Use the up and down buttons to change the page order.\n5. Remove any image that you do not want in the PDF.\n6. Enter your preferred PDF filename.\n7. Select Convert and download PDF to save your finished document.",
+    "createdAt": "2026-12-17T00:00:00.000Z",
+    "type": "tool"
+  }
+]
