@@ -708,3 +708,26 @@ loadAgents();
 </script>
 </body>
 </html>
+
+<script>
+/* Keyless fallback: if server AI fails, use free Pollinations from the browser */
+(function(){
+  if (typeof serverRequest !== "function") return;
+  const _orig = serverRequest;
+  serverRequest = async function(systemPrompt, messages){
+    try { return await _orig(systemPrompt, messages); }
+    catch (err) {
+      const r = await fetch("https://text.pollinations.ai/openai", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({model: "openai", messages: [{role: "system", content: systemPrompt || ""}, ...messages]})
+      });
+      const t = await r.text();
+      let c = t;
+      try { const d = JSON.parse(t); c = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content; } catch (e) {}
+      if (!r.ok || typeof c !== "string" || !c.trim()) throw err;
+      return c;
+    }
+  };
+})();
+</script>
