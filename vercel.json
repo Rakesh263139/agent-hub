@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "functions": {
+    "api/chat.js": {
+      "maxDuration": 60
+    },
+    "api/generate-agent.js": {
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/generate-agent",
+      "schedule": "30 0 * * *"
+    }
+  ]
+}
